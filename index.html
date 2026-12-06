@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Knight ♡ Mogotsi waka</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+:root{
+  --kraft:#b08455; --kraft-dark:#8f6a42; --paper:#f4e8d0; --paper-2:#ead9b8;
+  --ink:#3e2716; --ink-soft:#6b4a30; --tape:rgba(226,200,150,.78); --stamp:#8a3a24;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:'Special Elite','Courier New',monospace;
+  color:var(--ink);
+  background:
+    repeating-linear-gradient(45deg,rgba(255,255,255,.035) 0 2px,transparent 2px 6px),
+    radial-gradient(ellipse at 20% 10%,#c39665,#a77c4e 60%,#946c42);
+  line-height:1.8;
+  overflow-x:hidden;
+}
+.wrap{max-width:900px;margin:0 auto;padding:40px 18px 70px}
+h1,h2,.hand{font-family:'Caveat','Comic Sans MS',cursive;font-weight:700}
+
+/* paper pieces */
+.paper{
+  background:var(--paper);
+  padding:34px 30px;
+  box-shadow:0 6px 18px rgba(40,22,8,.35);
+  position:relative;
+  margin:46px auto;
+}
+.paper::before,.paper::after{
+  content:"";position:absolute;top:-14px;width:96px;height:28px;background:var(--tape);
+  box-shadow:0 1px 3px rgba(0,0,0,.18);
+}
+.paper::before{left:28px;transform:rotate(-5deg)}
+.paper::after{right:28px;transform:rotate(4deg)}
+.torn{clip-path:polygon(0 1%,4% 0,9% 1.2%,15% 0,22% 1%,30% 0,38% 1.2%,46% 0,54% 1%,62% 0,70% 1.2%,78% 0,86% 1%,93% 0,100% 1%,100% 99%,94% 100%,86% 98.8%,78% 100%,70% 99%,62% 100%,54% 98.8%,46% 100%,38% 99%,30% 100%,22% 98.8%,14% 100%,7% 99%,0 100%)}
+
+/* hero */
+.hero{text-align:center;transform:rotate(-1.2deg);padding-top:50px;padding-bottom:44px}
+.hero .sub{font-family:'Caveat',cursive;font-size:30px;color:var(--ink-soft);transform:rotate(-2deg);margin-bottom:4px}
+.hero h1{font-size:clamp(58px,13vw,110px);line-height:.95;color:var(--ink)}
+.hero .mogotsi{
+  display:inline-block;margin-top:18px;padding:6px 20px;
+  font-family:'Caveat',cursive;font-size:clamp(26px,6vw,38px);font-weight:700;
+  color:var(--stamp);border:3px double var(--stamp);transform:rotate(2deg);
+}
+.hero p{max-width:480px;margin:22px auto 0;font-size:15px}
+.clip{position:absolute;top:-22px;left:50%;width:30px;height:70px;border:4px solid #7b7b7b;border-radius:14px;transform:translateX(-50%) rotate(8deg);background:transparent}
+.clip::after{content:"";position:absolute;left:4px;top:14px;width:14px;height:44px;border:4px solid #9a9a9a;border-radius:10px}
+.hero::before,.hero::after{display:none}
+
+/* section headings */
+.title{font-size:44px;text-align:center;margin-bottom:6px;transform:rotate(-1deg)}
+.note{font-family:'Caveat',cursive;font-size:24px;text-align:center;color:var(--ink-soft);margin-bottom:26px}
+
+/* polaroids */
+.board{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:34px 26px;padding:6px 4px}
+.polaroid{
+  background:#fbf5e8;padding:12px 12px 8px;
+  box-shadow:0 5px 14px rgba(40,22,8,.35);
+  transform:rotate(var(--r,0deg));
+  position:relative;
+  transition:transform .25s;
+}
+.polaroid:hover{transform:rotate(0deg) scale(1.04);z-index:3}
+.polaroid::before{content:"";position:absolute;top:-12px;left:50%;width:70px;height:22px;background:var(--tape);transform:translateX(-50%) rotate(-3deg)}
+.pic{position:relative;aspect-ratio:1/1;background:repeating-linear-gradient(135deg,#d9c3a0 0 10px,#e3d0b0 10px 20px);overflow:hidden}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2}
+.ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;font-size:13px;color:var(--ink-soft);padding:12px;z-index:1}
+.polaroid figcaption{font-family:'Caveat',cursive;font-size:26px;text-align:center;padding:8px 4px 2px;line-height:1.15}
+
+/* letter */
+.letter p{margin-bottom:16px;font-size:15px}
+.letter .hi{font-family:'Caveat',cursive;font-size:34px;margin-bottom:10px}
+.letter .sign{font-family:'Caveat',cursive;font-size:36px;text-align:right;color:var(--stamp);margin-top:20px}
+.ps{font-size:14px;border-top:1px dashed var(--ink-soft);padding-top:14px;margin-top:8px}
+
+/* funny list */
+.report{background:var(--paper-2);transform:rotate(1deg)}
+.report ul{list-style:none;max-width:560px;margin:0 auto}
+.report li{padding:10px 0 10px 34px;border-bottom:1px dashed rgba(62,39,22,.35);position:relative;font-size:15px}
+.report li::before{content:"✓";position:absolute;left:4px;top:8px;color:var(--stamp);font-family:'Caveat',cursive;font-size:28px}
+.report li:last-child{border-bottom:0}
+
+/* video */
+.video-frame{background:#2c1b0e;padding:12px;box-shadow:0 6px 18px rgba(40,22,8,.4);position:relative;max-width:640px;margin:0 auto}
+.video-box{position:relative;aspect-ratio:16/9;background:#1c1008}
+.video-box video{position:absolute;inset:0;width:100%;height:100%;z-index:2;background:#000}
+.video-box .ph{color:#d8c19b;font-size:14px}
+
+/* reveal */
+.reveal{text-align:center}
+button{
+  font-family:'Caveat',cursive;font-size:28px;font-weight:700;
+  background:var(--stamp);color:#fbf1de;border:0;padding:8px 28px;cursor:pointer;
+  box-shadow:0 4px 0 #5e2514;transform:rotate(-1.5deg);
+}
+button:hover{transform:rotate(0) translateY(-2px)}
+button:active{box-shadow:0 1px 0 #5e2514;transform:translateY(3px)}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.secret{display:none;margin-top:24px;font-size:16px;max-width:520px;margin-left:auto;margin-right:auto}
+.secret.on{display:block}
+.secret .hand{font-size:32px;color:var(--stamp);display:block;margin-top:14px}
+
+.footer{text-align:center;font-family:'Caveat',cursive;font-size:24px;color:#f4e8d0;margin-top:30px}
+
+@media(max-width:520px){.paper{padding:30px 20px}.title{font-size:38px}}
+@media(prefers-reduced-motion:reduce){.polaroid{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HERO -->
+  <header class="paper torn hero">
+    <div class="clip"></div>
+    <div class="sub">a scrapbook for</div>
+    <h1>Knight</h1>
+    <div class="mogotsi">Mogotsiii waaka emhlabenii</div>
+    <p>Everything in here is true. Some of it is sweet, some of it is roasting, all of it is love. Scroll slowly, you earned this.</p>
+  </header>
+
+  <!-- PHOTOS -->
+  <section class="paper torn">
+    <h2 class="title">Evidence of our friendship</h2>
+    <p class="note">(exhibits A to F, please do not question the outfits)</p>
+    <div class="board">
+
+      <figure class="polaroid" style="--r:-3deg">
+        <div class="pic"><span class="ph">Photo 1<br>photos/photo1.jpg</span><img src="photos/photo1.jpg" alt="Knight and me" onerror="this.remove()"></div>
+        <figcaption>The day it all began</figcaption>
+      </figure>
+
+      <figure class="polaroid" style="--r:2.5deg">
+        <div class="pic"><span class="ph">Photo 2<br>photos/photo2.jpg</span><img src="photos/photo2.jpg" alt="Knight and me" onerror="this.remove()"></div>
+        <figcaption>You, pretending you don't like pictures</figcaption>
+      </figure>
+
+      <figure class="polaroid" style="--r:-1.5deg">
+        <div class="pic"><span class="ph">Photo 3<br>photos/photo3.jpg</span><img src="photos/photo3.jpg" alt="Knight and me" onerror="this.remove()"></div>
+        <figcaption>Peak chaos</figcaption>
+      </figure>
+
+      <figure class="polaroid" style="--r:3deg">
+        <div class="pic"><span class="ph">Photo 4<br>photos/photo4.jpg</span><img src="photos/photo4.jpg" alt="Knight and me" onerror="this.remove()"></div>
+        <figcaption>My favourite human</figcaption>
+      </figure>
+
+      <figure class="polaroid" style="--r:-2.5deg">
+        <div class="pic"><span class="ph">Photo 5<br>photos/photo5.jpg</span><img src="photos/photo5.jpg" alt="Knight and me" onerror="this.remove()"></div>
+        <figcaption>Laughing at nothing</figcaption>
+      </figure>
+
+      <figure class="polaroid" style="--r:1.5deg">
+        <div class="pic"><span class="ph">Photo 6<br>photos/photo6.jpg</span><img src="photos/photo6.jpg" alt="Knight and me" onerror="this.remove()"></div>
+        <figcaption>Still here, still your bestie</figcaption>
+      </figure>
+
+    </div>
+  </section>
+
+  <!-- LETTER -->
+  <section class="paper letter">
+    <div class="hi">Dear Knight,</div>
+    <p>I'm going to say this once and then deny it if you bring it up: thank you. For real.</p>
+    <p>Thank you for being the kind of friend who shows up. You check on me, you make me laugh when I'm trying very hard to be sad, and you somehow always know when to joke and when to just sit quietly next to me. That's a rare skill and you do it without even trying.</p>
+    <p>You're honest with me, even when I don't want it. You're loyal, even when I'm being difficult. And you make ordinary days feel like they're worth remembering. Not everyone gets a friend like that, and I don't take it for granted.</p>
+    <p>You're my person, my mogotsi waka in this whole wide world. Thank you for being exactly who you are.</p>
+    <p class="ps"><b>P.S.</b> Yes, you can screenshot this and show people. No, you cannot use it against me.</p>
+    <div class="sign">Your bestie, Phetso ♡</div>
+  </section>
+
+  <!-- FUNNY REPORT -->
+  <section class="paper torn report">
+    <h2 class="title">Knight's official bestie report</h2>
+    <p class="note">graded by me, the only judge that matters</p>
+    <ul>
+      <li>Loyalty: 10 out of 10 (would defend you in a group chat)</li>
+      <li>Humour: 10 out of 10, even when it's a little bit annoying</li>
+      <li>Advice: solid, unless it involves food or directions</li>
+      <li>Supportive: always, and never makes it weird</li>
+      <li>Replies to texts: mostly. We're working on it</li>
+      <li>Overall: the best friend a person could ask for</li>
+    </ul>
+  </section>
+
+  <!-- VIDEO -->
+  <section class="paper torn">
+    <h2 class="title">Our video</h2>
+    <p class="note">press play, and try not to laugh</p>
+    <div class="video-frame">
+      <div class="video-box">
+        <div class="ph">Your video goes here<br>video/our-video.mp4</div>
+        <video controls preload="metadata" playsinline src="video/our-video.mp4" onerror="this.remove()"></video>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECRET MESSAGE -->
+  <section class="paper reveal">
+    <h2 class="title">One last thing</h2>
+    <p class="note">only press this if you're ready to feel things</p>
+    <button id="btn" type="button">Okay, I'm ready</button>
+    <div class="secret" id="secret">
+      <p>Knight, I hope you know you're loved, appreciated and rooting-for-by-me, always. You give so much to other people, so I hope life gives it all back to you, double.</p>
+      <span class="hand">Mogotsiii waaka emhlabenii ♡</span>
+    </div>
+  </section>
+
+  <div class="footer">Made with love (and a little glue) just for you ♡</div>
+</div>
+
+<script>
+var btn=document.getElementById("btn"),secret=document.getElementById("secret");
+btn.addEventListener("click",function(){
+  secret.classList.add("on");
+  btn.style.display="none";
+  secret.scrollIntoView({behavior:"smooth",block:"center"});
+});
+</script>
+</body>
+</html>

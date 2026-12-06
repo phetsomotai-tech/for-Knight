@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>For Knight ♡ Mogotsi waka</title>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Special+Elite&display=swap" rel="stylesheet">
-<style>
+.board{grid-template-columns:repeat(auto-fit,minmax(230px,320px));justify-content:center}
+  <style>
 :root{
   --kraft:#b08455; --kraft-dark:#8f6a42; --paper:#f4e8d0; --paper-2:#ead9b8;
   --ink:#3e2716; --ink-soft:#6b4a30; --tape:rgba(226,200,150,.78); --stamp:#8a3a24;
@@ -214,7 +215,12 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
   <div class="footer">Made with love (and a little glue) just for you ♡</div>
 </div>
 
-<script>
+window.addEventListener("load",function(){
+  document.querySelectorAll(".polaroid").forEach(function(p){
+    if(!p.querySelector("img")){p.remove();}
+  });
+});
+  <script>
 var btn=document.getElementById("btn"),secret=document.getElementById("secret");
 btn.addEventListener("click",function(){
   secret.classList.add("on");
